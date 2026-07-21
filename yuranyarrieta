@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Días Exitosos | Calle 93 - Davibank</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        davired: '#FF0022',
+                        neonred: '#FF2A4B',
+                        neonyellow: '#FFE600',
+                        neoncyan: '#00F0FF',
+                        neongreen: '#00FF66',
+                        neonpurple: '#B026FF',
+                        davidark: '#0A0A10',
+                    },
+                    boxShadow: {
+                        'neon-red': '0 0 25px rgba(255, 0, 34, 0.6)',
+                        'neon-cyan': '0 0 25px rgba(0, 240, 255, 0.5)',
+                        'neon-yellow': '0 0 25px rgba(255, 230, 0, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome para Íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: radial-gradient(circle at top right, #1f0208, #0a0a10 60%, #030005);
+        }
+        .glass-vibrant {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .glass-active {
+            background: linear-gradient(135deg, rgba(255, 0, 34, 0.25), rgba(0, 0, 0, 0.6));
+            border-color: #FF0022 !important;
+            box-shadow: 0 0 30px rgba(255, 0, 34, 0.5);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #FF0022, #FFE600, #00F0FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .animated-border {
+            position: relative;
+        }
+        .animated-border::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, #FF0022, #FFE600, #00F0FF, #B026FF);
+            background-size: 300% 300%;
+            animation: gradientShift 4s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        /* Estilos para campos editables */
+        [contenteditable="true"]:hover {
+            outline: 1px dashed rgba(255, 255, 255, 0.4);
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        [contenteditable="true"]:focus {
+            outline: 2px solid #00F0FF;
+            border-radius: 4px;
+            background: rgba(0, 240, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen font-sans flex flex-col justify-between selection:bg-davired selection:text-white">
+
+    <!-- Top Header -->
+    <header class="border-b border-white/10 bg-black/60 px-6 py-4 flex justify-between items-center backdrop-blur-xl sticky top-0 z-50 animated-border">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-gradient-to-tr from-davired via-neonred to-neonyellow rounded-2xl flex items-center justify-center font-black text-2xl text-black shadow-neon-red transform -rotate-3">
+                <i class="fa-solid fa-bolt-lightning"></i>
+            </div>
+            <div>
+                <h1 class="font-black text-2xl leading-tight tracking-wider uppercase gradient-text">Días Exitosos</h1>
+                <p class="text-xs text-neoncyan font-semibold tracking-widest uppercase">Calle 93 • Davibank HQ</p>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-6">
+            <div class="hidden md:flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full">
+                <span class="w-3 h-3 rounded-full bg-neongreen animate-ping"></span>
+                <span class="text-xs font-bold text-neongreen tracking-wider uppercase">Energía de Equipo: 100%</span>
+            </div>
+            <div class="text-right">
+                <p id="clock" class="text-lg font-mono font-black text-neonyellow">08:00 AM</p>
+                <p class="text-[10px] text-gray-400 uppercase tracking-widest">Ritual Matutino</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content Area -->
+    <main class="max-w-7xl mx-auto px-4 py-8 w-full flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Dinámicas Grid (8 Cols) -->
+        <section class="lg:col-span-8 space-y-6">
+            
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end border-b border-white/10 pb-4 gap-2">
+                <div>
+                    <h2 class="text-2xl font-black tracking-tight text-white flex items-center gap-2">
+                        <i class="fa-solid fa-gamepad text-neoncyan"></i> Matriz de Dinámicas de PNL
+                    </h2>
+                    <p class="text-xs text-gray-400">10 Activaciones corporativas de alta velocidad sin infantilismos</p>
+                </div>
+                <span class="text-xs font-bold bg-davired/20 text-neonred border border-davired/40 px-3 py-1 rounded-full uppercase tracking-wider">
+                    10 Módulos Disponibles
+                </span>
+            </div>
+
+            <!-- Listado de 10 Dinámicas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[580px] overflow-y-auto pr-2 custom-scrollbar">
+                
+                <!-- 1 -->
+                <div onclick="selectDynamic(1)" id="card-1" class="glass-vibrant p-4 rounded-2xl cursor-pointer hover:border-davired transition-all duration-300 relative group">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-black text-black bg-neonred px-2 py-0.5 rounded-md">01 • PNL</span>
+                        <span class="text-xs text-gray-400"><i class="fa-regular fa-clock text-neoncyan"></i> 3 min</span>
+                    </div>
+                    <h3 class="font-bold text-base text-white group-hover:text-neonred transition-colors">Anclaje del Ganador</h3>
+                    <p class="text-xs text-gray-400 line-clamp-2 mt-1">Power posing corporal y gatillo kinestésico para llamada en frío.</p>
+                </div>
+
+                <!-- 2 -->
+                <div onclick="selectDynamic(2)" id="card-2" class="glass-vibrant p-4 rounded-2xl cursor-pointer hover:border-neonyellow transition-all duration-300 relative group">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-black text-black bg-neonyellow px-2 py-0.5 rounded-md">02 • AGILIDAD</span>
+                        <span class="text-xs text-gray-400"><i class="fa-regular fa-clock text-neoncyan"></i> 4 min</span>
+                    </div>
+                    <h3 class="font-bold text-base text-white group-hover:text-neonyellow transition-colors">Ráfaga de Objeciones</h3>
+                    <p class="text-xs text-gray-400 line-clamp-2 mt-1">Pasos al frente y velocidad verbal para rebatir objeciones en segundos.</p>
+                </div>
+
+                <!-- 3 -->
+                <div onclick="selectDynamic(3)" id="card-3" class="glass-vibrant p-4 rounded-2xl cursor-pointer hover:border-neoncyan transition-all duration-300 relative group">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-black text-black bg-neoncyan px-2 py-0.5 rounded-md">03 • VISUALIZACIÓN</span>
+                        <span class="text-xs text-gray-400"><i class="fa-regular fa-clock text-neoncyan"></i> 3 min</span>
+                    </div>
+                    <h3 class="font-bold text-base text-white group-hover:text-neoncyan transition-colors">Mapeo Target Calle 93</h3>
+                    <p class="text-xs text-gray-400 line-clamp-2 mt-1">Ajuste de submodalidades para el perfil de alto valor de la zona.</p>
+                </div>
+
+                <!-- 4 -->
+                <div onclick="selectDynamic(4)" id="card-4" class="glass-vibrant p-4 rounded-2xl cursor-pointer hover:border-neongreen transition-all duration-300 relative group">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-black text-black bg-neongreen px-2 py-0.5 rounded-md">04 • RAPPORT</span>
+                        <span class="text-xs text-gray-400"><i class="fa-regular fa-clock text-neoncyan"></i> 4 min</span>
+                    </div>
+                    <h3 class="font-bold text-base text-white group-hover:text-neongreen transition-colors">Espejo Operativo-Comercial</h3>
+                    <p class="text-xs text-gray-400 line-clamp-2 mt-1">Calibración corporal y de tono entre mesa operativa y asesores.</p>
+                </div>
+
+                <!-- 5 -->
+                <div onclick="selectDynamic(5)" id="card-5" class="glass-vibrant p-4 rounded-2xl cursor-pointer hover:border-neonpurple transition-all duration-300 relative group">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-black text-white bg-neonpurple px-2 py-0.5 rounded-md">05 • ENERGÍA</span>
+                        <span class="text-xs text-gray-400"><i class="fa-regular fa-clock text-neoncyan"></i> 3 min</span>
+                    </div>
+                    <h3 class="font-bold text-base text-white group-hover:text-neonpurple transition-colors">Inyección Dopaminérgica</h3>
+                    <p class="text-xs text-gray-400 line-clamp-2 mt-1">Respiración Holotrópica rápida e intencionada para salir del letargo.</p>
+                </div>
+
+                <!-- 6 -->
+                <div onclick="selectDynamic(6)" id="card-6" class="glass-vibrant p-4 rounded-2xl cursor-pointer hover:border-neonred transition-all duration-300 relative group">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-black text-black bg-neonred px-2 py-0.5 rounded-md">06 • PNL Y VENTAS</span>
+                        <span class="text-xs text-gray-400"><i class="fa-regular fa-clock text-neoncyan"></i> 5 min</span>
+                    </div>
+                    <h3 class="font-bold text-base text-white group-hover:text-neonred transition-colors">El Pitch Improbable</h3>
+                    <p class="text-xs text-gray-400 line-clamp-2 mt-1">Vender un servicio financiero con solo 3 palabras clave obligatorias.</p>
+                </div>
+
+                <!-- 7 -->
+                <div onclick="selectDynamic(7)" id="card-7" class="glass-vibrant p-4 rounded-2xl cursor-pointer hover:border-neonyellow transition-all duration-300 relative group">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-black text-black bg-neonyellow px-2 py-0.5 rounded-md">07 • ENFOQUE</span>
+                        <span class="text-xs text-gray-400"><i class="fa-regular fa-clock text-neoncyan"></i> 3 min</span>
+                    </div>
+                    <h3 class="font-bold text-base text-white group-hover:text-neonyellow transition-colors">El Ancla del Éxito Davibank</h3>
+                    <p class="text-xs text-gray-400 line-clamp-2 mt-1">Creación de un micro-gesto físico para reactivar la confianza en momentos críticos.</p>
+                </div>
+
+                <!-- 8 -->
+                <div onclick="selectDynamic(8)" id="card-8" class="glass-vibrant p-4 rounded-2xl cursor-pointer hover:border-neoncyan transition-all duration-300 relative group">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-black text-black bg-neoncyan px-2 py-0.5 rounded-md">08 • COOPERACIÓN</span>
+                        <span class="text-xs text-gray-400"><i class="fa-regular fa-clock text-neoncyan"></i> 4 min</span>
+                    </div>
+                    <h3 class="font-bold text-base text-white group-hover:text-neoncyan transition-colors">Pase de Alta Presión</h3>
+                    <p class="text-xs text-gray-400 line-clamp-2 mt-1">Pase rápido de expedientes simulados entre operaciones y ventas sin errores.</p>
+                </div>
+
+                <!-- 9 -->
+                <div onclick="selectDynamic(9)" id="card-9" class="glass-vibrant p-4 rounded-2xl cursor-pointer hover:border-neongreen transition-all duration-300 relative group">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-black text-black bg-neongreen px-2 py-0.5 rounded-md">09 • LINGÜÍSTICA</span>
+                        <span class="text-xs text-gray-400"><i class="fa-regular fa-clock text-neoncyan"></i> 4 min</span>
+                    </div>
+                    <h3 class="font-bold text-base text-white group-hover:text-neongreen transition-colors">Reencuadre Negativo</h3>
+                    <p class="text-xs text-gray-400 line-clamp-2 mt-1">Transformar excusas operativas y comerciales en oportunidades de servicio.</p>
+                </div>
+
+                <!-- 10 -->
+                <div onclick="selectDynamic(10)" id="card-10" class="glass-vibrant p-4 rounded-2xl cursor-pointer hover:border-neonpurple transition-all duration-300 relative group">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-black text-white bg-neonpurple px-2 py-0.5 rounded-md">10 • CIERRE</span>
+                        <span class="text-xs text-gray-400"><i class="fa-regular fa-clock text-neoncyan"></i> 2 min</span>
+                    </div>
+                    <h3 class="font-bold text-base text-white group-hover:text-neonpurple transition-colors">Grito de Guerra Davibank</h3>
+                    <p class="text-xs text-gray-400 line-clamp-2 mt-1">Sincronización de postura, respiración y frase de poder para abrir la oficina.</p>
+                </div>
+
+            </div>
+
+            <!-- Monitor Guía del Líder -->
+            <div class="glass-vibrant p-6 rounded-3xl border-2 border-davired/50 bg-gradient-to-b from-black/80 to-davired/10 shadow-neon-red">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 gap-2">
+                    <h3 id="display-title" class="text-xl font-black text-white flex items-center gap-3">
+                        <i class="fa-solid fa-circle-play text-neonyellow text-2xl animate-pulse"></i> Selecciona una dinámica arriba
+                    </h3>
+                    <div id="timer-display" class="text-3xl font-mono font-black text-neonyellow bg-black/60 px-4 py-1 rounded-xl border border-neonyellow/30 hidden">
+                        03:00
+                    </div>
+                </div>
+                
+                <div id="display-steps" class="space-y-3 text-sm text-gray-200">
+                    <p class="text-gray-400 italic">Haz clic sobre cualquier tarjeta de la matriz para desplegar el protocolo del líder con los pasos de ejecución paso a paso.</p>
+                </div>
+
+                <!-- Botones de Control -->
+                <div class="mt-6 flex flex-wrap gap-4 hidden" id="control-buttons">
+                    <button onclick="startTimer()" class="bg-gradient-to-r from-davired to-neonred hover:from-neonred hover:to-davired text-white font-black px-6 py-3 rounded-xl text-sm transition-all shadow-neon-red flex items-center gap-2">
+                        <i class="fa-solid fa-play"></i> Iniciar Cronómetro
+                    </button>
+                    <button onclick="resetTimer()" class="bg-white/10 hover:bg-white/20 text-gray-200 font-bold px-5 py-3 rounded-xl text-sm transition-all border border-white/20">
+                        <i class="fa-solid fa-rotate-right"></i> Reiniciar
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Sidebar Herramientas del Líder (4 Cols) -->
+        <section class="lg:col-span-4 space-y-6">
+            
+            <!-- Widget Metas del Día (MODIFICABLE / EDITABLE) -->
+            <div class="glass-vibrant p-6 rounded-3xl relative overflow-hidden">
+                <div class="flex justify-between items-center mb-2">
+                    <h3 class="font-black text-lg text-white flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line text-neongreen"></i> Metas Calle 93
+                    </h3>
+                    <span class="text-[10px] bg-neongreen/20 text-neongreen font-bold px-2 py-0.5 rounded flex items-center gap-1">
+                        <i class="fa-solid fa-pen text-[8px]"></i> EDITABLE
+                    </span>
+                </div>
+                <p class="text-[11px] text-gray-400 mb-4">Haz clic sobre cualquier texto o porcentaje para editarlo en tiempo real:</p>
+                
+                <div id="goals-container" class="space-y-4">
+                    
+                    <!-- Meta 1 -->
+                    <div class="goal-item">
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span class="text-gray-300 px-1" contenteditable="true" spellcheck="false">Libranza & Colocación</span>
+                            <div class="flex items-center gap-1">
+                                <span class="text-neonred px-1" contenteditable="true" spellcheck="false">$120M</span>
+                                <span class="text-gray-500">(</span>
+                                <span class="text-gray-300 cursor-pointer text-neoncyan font-mono" contenteditable="true" spellcheck="false" onblur="updateProgress(this, 'bar-1')">80</span>
+                                <span class="text-gray-500">%)</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-black/50 h-3 rounded-full overflow-hidden p-0.5 border border-white/10">
+                            <div id="bar-1" class="bg-gradient-to-r from-davired to-neonyellow h-full rounded-full transition-all duration-500" style="width: 80%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Meta 2 -->
+                    <div class="goal-item">
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span class="text-gray-300 px-1" contenteditable="true" spellcheck="false">Captación Tarjetas Premium</span>
+                            <div class="flex items-center gap-1">
+                                <span class="text-neoncyan px-1" contenteditable="true" spellcheck="false">15 Unid.</span>
+                                <span class="text-gray-500">(</span>
+                                <span class="text-gray-300 cursor-pointer text-neoncyan font-mono" contenteditable="true" spellcheck="false" onblur="updateProgress(this, 'bar-2')">65</span>
+                                <span class="text-gray-500">%)</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-black/50 h-3 rounded-full overflow-hidden p-0.5 border border-white/10">
+                            <div id="bar-2" class="bg-gradient-to-r from-neoncyan to-neongreen h-full rounded-full transition-all duration-500" style="width: 65%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Meta 3 -->
+                    <div class="goal-item">
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span class="text-gray-300 px-1" contenteditable="true" spellcheck="false">Efectividad Operativa Cajas</span>
+                            <div class="flex items-center gap-1">
+                                <span class="text-neonyellow px-1" contenteditable="true" spellcheck="false">98%</span>
+                                <span class="text-gray-500">(</span>
+                                <span class="text-gray-300 cursor-pointer text-neoncyan font-mono" contenteditable="true" spellcheck="false" onblur="updateProgress(this, 'bar-3')">95</span>
+                                <span class="text-gray-500">%)</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-black/50 h-3 rounded-full overflow-hidden p-0.5 border border-white/10">
+                            <div id="bar-3" class="bg-gradient-to-r from-neonyellow to-neongreen h-full rounded-full transition-all duration-500" style="width: 95%"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button onclick="addNewGoal()" class="mt-4 w-full bg-white/5 hover:bg-white/10 text-xs font-bold py-2 rounded-xl transition-all border border-dashed border-white/20 text-gray-300 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-plus text-neongreen"></i> Agregar Nueva Meta
+                </button>
+            </div>
+
+            <!-- Generador PNL -->
+            <div class="glass-vibrant p-6 rounded-3xl relative overflow-hidden border border-neonpurple/30">
+                <h3 class="font-black text-lg mb-2 text-white flex items-center gap-2">
+                    <i class="fa-solid fa-brain text-neonpurple"></i> Encuadre Mental PNL
+                </h3>
+                <p class="text-xs text-gray-400 mb-4">Cierra la reunión haciendo que el equipo repita en voz alta:</p>
+                
+                <div class="bg-black/60 border border-white/10 p-4 rounded-2xl mb-4 relative">
+                    <p id="pnl-quote" class="text-sm font-bold text-neonyellow italic text-center leading-relaxed">
+                        "En la Calle 93 no esperamos las oportunidades, dominamos las conversaciones con seguridad y resolvemos con excelencia."
+                    </p>
+                </div>
+
+                <button onclick="generatePNLQuote()" class="w-full bg-white/10 hover:bg-white/20 text-xs font-bold py-3 rounded-xl transition-all border border-white/20 text-white flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-shuffle text-neoncyan"></i> Generar Nueva Declaración
+                </button>
+            </div>
+
+            <!-- Reconocimiento -->
+            <div class="glass-vibrant p-6 rounded-3xl">
+                <h3 class="font-black text-lg mb-3 text-white flex items-center gap-2">
+                    <i class="fa-solid fa-trophy text-neonyellow"></i> Reconocimiento
+                </h3>
+                <div class="flex items-center gap-4 bg-black/40 p-3 rounded-2xl border border-white/10">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-neonyellow to-davired flex items-center justify-center font-black text-black text-xl shadow-neon-yellow">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-black text-white">Equipo Comercial & Operativo</h4>
+                        <p class="text-xs text-neoncyan font-semibold">Sinergia Calle 93 • Davibank</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-black/80 px-6 py-4 text-center text-xs text-gray-400 font-mono">
+        DAVIBANK • OFICINA CALLE 93 • SISTEMA DE GESTIÓN Y ACTIVACIÓN DE ALTO RENDIMIENTO
+    </footer>
+
+    <!-- Logic -->
+    <script>
+        // Reloj
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('clock').innerText = `${hours}:${minutes} ${ampm}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Actualizar barra de progreso dinámica al editar porcentaje
+        function updateProgress(element, barId) {
+            let value = parseInt(element.innerText.replace(/[^0-9]/g, '')) || 0;
+            if(value > 100) value = 100;
+            if(value < 0) value = 0;
+            element.innerText = value;
+            document.getElementById(barId).style.width = `${value}%`;
+        }
+
+        // Contador para metas nuevas
+        let newGoalCount = 4;
+        function addNewGoal() {
+            const container = document.getElementById('goals-container');
+            const goalDiv = document.createElement('div');
+            goalDiv.className = 'goal-item';
+            
+            const barId = `bar-${newGoalCount}`;
+            goalDiv.innerHTML = `
+                <div class="flex justify-between text-xs font-bold mb-1">
+                    <span class="text-gray-300 px-1" contenteditable="true" spellcheck="false">Nueva Meta ${newGoalCount}</span>
+                    <div class="flex items-center gap-1">
+                        <span class="text-neonpurple px-1" contenteditable="true" spellcheck="false">0 Unid.</span>
+                        <span class="text-gray-500">(</span>
+                        <span class="text-gray-300 cursor-pointer text-neoncyan font-mono" contenteditable="true" spellcheck="false" onblur="updateProgress(this, '${barId}')">50</span>
+                        <span class="text-gray-500">%)</span>
+                    </div>
+                </div>
+                <div class="w-full bg-black/50 h-3 rounded-full overflow-hidden p-0.5 border border-white/10">
+                    <div id="${barId}" class="bg-gradient-to-r from-neonpurple to-neoncyan h-full rounded-full transition-all duration-500" style="width: 50%"></div>
+                </div>
+            `;
+            container.appendChild(goalDiv);
+            newGoalCount++;
+        }
+
+        // Base de Datos de las 10 Dinámicas
+        const dynamicsData = {
+            1: {
+                title: "01. El Anclaje del Ganador (Power Posing & Fisiología)",
+                time: 180,
+                steps: [
+                    "<strong>Paso 1 (0:30s):</strong> Todo el equipo de pie. Postura de poder (pies al ancho de hombros, manos en la cintura o brazos abiertos). Mirada en alto.",
+                    "<strong>Paso 2 (1:00m):</strong> Respiración profunda rítmica (Inhalar en 4s, sostener 4s, exhalar en 4s). Visualizar la meta cerrada.",
+                    "<strong>Paso 3 (1:30m) - Anclaje PNL:</strong> Al exhalar fuerte, realizan un aplauso seco sincronizado gritando la palabra: <em>¡ÉXITO!</em>."
+                ]
+            },
+            2: {
+                title: "02. Ráfaga de Objeciones (Agilidad & Reflejos)",
+                time: 240,
+                steps: [
+                    "<strong>Paso 1 (1:00m):</strong> El líder señala a un compañero y le lanza una objeción real de la Calle 93 (Ej: 'La competencia me da mejor tasa').",
+                    "<strong>Paso 2 (2:00m):</strong> El colaborador da un paso al frente (movimiento físico) y responde en menos de 5 segundos enfocándose en valor.",
+                    "<strong>Paso 3 (1:00m):</strong> Pasa el turno rápidamente a otro compañero. Genera agilidad mental, fluidez y risas."
+                ]
+            },
+            3: {
+                title: "03. Mapeo Target Calle 93 (Visualización Subliminal)",
+                time: 180,
+                steps: [
+                    "<strong>Paso 1 (1:00m):</strong> Equipo en círculo con ojos cerrados. El líder describe al cliente corporativo/premium que entra hoy a la sucursal.",
+                    "<strong>Paso 2 (1:00m):</strong> Submodalidades PNL: Imaginar el sonido del apretón de manos, la firma del crédito y la sensación de logro.",
+                    "<strong>Paso 3 (1:00m):</strong> Abrir ojos con postura erguida y sonrisa de seguridad comercial activa."
+                ]
+            },
+            4: {
+                title: "04. Espejo Operativo-Comercial (Rapport & Calibración)",
+                time: 240,
+                steps: [
+                    "<strong>Paso 1 (1:00m):</strong> Parejas mezclando Operaciones + Comercial.",
+                    "<strong>Paso 2 (2:00m):</strong> Uno habla de su meta del día durante 30s. El otro iguala discretamente su postura corporal y ritmo de voz (Rapport).",
+                    "<strong>Paso 3 (1:00m):</strong> Chocan palmas arriba reafirmando el respaldo mutuo entre cajas y ventas."
+                ]
+            },
+            5: {
+                title: "05. Inyección Dopaminérgica (Respiración Holotrópica)",
+                time: 180,
+                steps: [
+                    "<strong>Paso 1 (1:00m):</strong> 20 respiraciones lentas pero profundas por la nariz y exhalación por la boca levantando los brazos en cada inhalación.",
+                    "<strong>Paso 2 (1:00m):</strong> Aguantar el aire 15 segundos con los brazos arriba sintiendo la energía corporal.",
+                    "<strong>Paso 3 (1:00m):</strong> Soltar de golpe el aire diciendo en voz alta: <em>¡ACTIVOS HOY!</em>."
+                ]
+            },
+            6: {
+                title: "06. El Pitch Improbable (Creatividad Verbal)",
+                time: 300,
+                steps: [
+                    "<strong>Paso 1 (1:00m):</strong> El líder da 3 palabras al azar (Ejemplo: 'Café', 'Velocidad', 'Futuro').",
+                    "<strong>Paso 2 (3:00m):</strong> Cada participante tiene 20 segundos para vender un producto Davibank (Libranza, Tarjeta, Captación) usando esas 3 palabras de forma fluida.",
+                    "<strong>Paso 3 (1:00m):</strong> Se premia con aplausos la respuesta más ingeniosa."
+                ]
+            },
+            7: {
+                title: "07. El Ancla del Éxito Davibank (Condicionamiento)",
+                time: 180,
+                steps: [
+                    "<strong>Paso 1 (1:00m):</strong> Recordar el día de mayor venta o el mejor logro del mes pasado.",
+                    "<strong>Paso 2 (1:00m):</strong> Cuando sientan la emoción al máximo, presionan fuertemente el puño derecho (Anclaje PNL).",
+                    "<strong>Paso 3 (1:00m):</strong> Repetir el gesto 3 veces. Este gesto será su disparador de confianza durante el día."
+                ]
+            },
+            8: {
+                title: "08. Pase de Alta Presión (Sinergia de Procesos)",
+                time: 240,
+                steps: [
+                    "<strong>Paso 1 (1:00m):</strong> Formar dos filas frente a frente (Operativos vs Comerciales).",
+                    "<strong>Paso 2 (2:00m):</strong> Simular la entrega de un crédito urgente pasándose un objeto rápido mientras el líder agrega distractores o conteo en reversa.",
+                    "<strong>Paso 3 (1:00m):</strong> Refuerza el trabajo bajo presión y la comunicación limpia entre las dos áreas."
+                ]
+            },
+            9: {
+                title: "09. Reencuadre Negativo (Lingüística de Abundancia)",
+                time: 240,
+                steps: [
+                    "<strong>Paso 1 (1:00m):</strong> Decir una frase limitante común (Ej: 'Hoy el sistema está lento' o 'La gente no quiere créditos').",
+                    "<strong>Paso 2 (2:00m):</strong> El compañero al lado debe hacer un reencuadre de PNL instantáneo (Ej: 'Hoy seleccionamos clientes de alta calidad que valoran la asesoría').",
+                    "<strong>Paso 3 (1:00m):</strong> Todo el equipo valida el cambio de enfoque."
+                ]
+            },
+            10: {
+                title: "10. Grito de Guerra Calle 93 (Cierre de Alto Impacto)",
+                time: 120,
+                steps: [
+                    "<strong>Paso 1 (0:30s):</strong> Todo el equipo se coloca en círculo cerrado.",
+                    "<strong>Paso 2 (0:30s):</strong> Manos al centro. El líder dice: <em>'¿Quién domina la Calle 93?'</em>",
+                    "<strong>Paso 3 (1:00m):</strong> Todo el equipo responde bajando las manos y subiéndolas con fuerza: <em>'¡DAVIBANK, EXCELENCIA Y RESULTADOS!'</em>."
+                ]
+            }
+        };
+
+        let selectedTimer = 0;
+        let timerInterval = null;
+
+        function selectDynamic(id) {
+            for(let i=1; i<=10; i++) {
+                const el = document.getElementById(`card-${i}`);
+                if(el) el.classList.remove('glass-active');
+            }
+            document.getElementById(`card-${id}`).classList.add('glass-active');
+
+            const data = dynamicsData[id];
+            document.getElementById('display-title').innerHTML = `<i class="fa-solid fa-circle-play text-neonyellow text-2xl"></i> ${data.title}`;
+            
+            let stepsHTML = "";
+            data.steps.forEach(step => {
+                stepsHTML += `<div class="bg-black/50 p-3 rounded-xl border border-white/10">${step}</div>`;
+            });
+            document.getElementById('display-steps').innerHTML = stepsHTML;
+
+            selectedTimer = data.time;
+            updateTimerDisplay(selectedTimer);
+            document.getElementById('timer-display').classList.remove('hidden');
+            document.getElementById('control-buttons').classList.remove('hidden');
+            clearInterval(timerInterval);
+        }
+
+        function updateTimerDisplay(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            document.getElementById('timer-display').innerText = 
+                `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if(selectedTimer > 0) {
+                    selectedTimer--;
+                    updateTimerDisplay(selectedTimer);
+                } else {
+                    clearInterval(timerInterval);
+                    alert("¡Activación matutina completada! El equipo Calle 93 está en su máximo estado de recursos.");
+                }
+            }, 1000);
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            selectedTimer = 180;
+            updateTimerDisplay(selectedTimer);
+        }
+
+        // Frases de PNL
+        const quotesPNL = [
+            '"En la Calle 93 no esperamos las oportunidades, dominamos las conversaciones con seguridad y resolvemos con excelencia."',
+            '"Mi seguridad genera confianza inmediata en el cliente. Hoy cada interacción se convierte en un cierre exitoso."',
+            '"Somos el equipo de referencia en Davibank: agilidad en la operación y contundencia en la venta comercial."',
+            '"Cada objeción de un cliente es solo una solicitud de más información. Respondemos con firmeza, empatía y calma."'
+        ];
+
+        function generatePNLQuote() {
+            const random = Math.floor(Math.random() * quotesPNL.length);
+            document.getElementById('pnl-quote').innerText = quotesPNL[random];
+        }
+    </script>
+</body>
+</html>
